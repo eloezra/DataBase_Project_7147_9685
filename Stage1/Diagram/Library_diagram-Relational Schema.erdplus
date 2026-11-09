@@ -1,0 +1,798 @@
+{
+  "diagramType": 2,
+  "data": {
+    "nodes": [
+      {
+        "id": "a20cdb73-1a1a-47fa-8804-25e39c668384",
+        "type": "Table",
+        "position": {
+          "x": 218.65370483398718,
+          "y": 159.2664479091772
+        },
+        "data": {
+          "label": "BOOK",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "722e246a-817f-4971-9134-a601cd63953e",
+              "name": "book_id",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "7b1909d0-b1c7-460a-ac4c-12f4933d5995",
+              "name": "isbn",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "9ba7081f-7b79-4381-8c5f-e4314db7e3a0",
+              "name": "title",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "b0b038dd-1223-4042-8088-edc35dcf0e74",
+              "name": "category",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "d1daa77b-8dde-415a-a197-fcbbb4154da4",
+              "name": "language",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "f9d4e40a-430d-4d08-a163-5c823ecb7110",
+              "name": "edition",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "61ce817b-8b65-4873-ac09-cb478cfd5382",
+              "name": "author",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "0a8b89ed-26c9-41fe-b8bc-9de9ab9dda50",
+              "name": "publisher",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "dc2cd3ad-4d83-48e3-8679-d64c89380762",
+              "name": "publication_year",
+              "type": "INT",
+              "isPrimaryKey": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 249
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "fced8ba6-31f2-4f3f-a095-f234cc75bb47",
+        "type": "Table",
+        "position": {
+          "x": 855.8340828022979,
+          "y": 153.35125938784378
+        },
+        "data": {
+          "label": "BOOK_COPY",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "9bd3936c-3226-4fe4-9bab-fb2aa66ea3e0",
+              "name": "copy_no",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "60f7441e-9852-4434-bd0e-5d57ca16f2f1",
+              "name": "aquisition_date",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "8bad50c3-341b-4d15-b5ea-349b70951775",
+              "name": "shelf_location",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "c5c0615a-93ac-42bf-b0a6-ad351e5a2bd3",
+              "name": "condition",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "9ebbe768-1c6b-4122-8fef-f4ddeeec5eb2",
+              "name": "status",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "aeabb438-4838-409f-a09a-4497067609ad",
+              "name": "purshase_price",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "a2f4f53f-273f-450e-b0d3-d72f0fe39a9e",
+              "name": "fk_BOOK",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "b4a11b64-c1b4-4436-98b8-70391e759b8c",
+                "sourceTableId": "a20cdb73-1a1a-47fa-8804-25e39c668384",
+                "columns": [
+                  {
+                    "id": "fk_722e246a-817f-4971-9134-a601cd63953e",
+                    "name": "book_id",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false,
+          "isWeak": true
+        },
+        "measured": {
+          "width": 240,
+          "height": 200
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+        "type": "Table",
+        "position": {
+          "x": 97.50772843911687,
+          "y": 519.4308666216396
+        },
+        "data": {
+          "label": "LIBRARY_MEMBER",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "9ee92181-b99a-4127-9acb-20444f71297c",
+              "name": "member_id",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "1ecbe660-122b-40f8-946e-f765154a7deb",
+              "name": "regitration_date",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "5a972d0b-d063-45b1-be23-b742a56f5eb4",
+              "name": "membership_status",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "429246f9-22ad-4035-8b17-a605ec70af69",
+              "name": "borrowing_limit",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "30e5a084-dca1-4836-b142-b202a6443bc0",
+              "name": "membership_expiry",
+              "type": "INT",
+              "isPrimaryKey": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 150
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "48623905-2975-4a05-8945-92e30499797c",
+        "type": "Table",
+        "position": {
+          "x": -483.9924994949091,
+          "y": 578.2240114344884
+        },
+        "data": {
+          "label": "STUDENT",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "77819cc5-4a9f-470e-bf60-b094b25bee0c",
+              "name": "student_number",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "2a783c09-0ee8-4c42-9ef5-e43ea4809bf3",
+              "name": "degee_program",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "d80b7a87-54db-4f7c-b573-531206dcd90d",
+              "name": "year_of_study",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fk_5661a20f-8e3b-44df-a4f3-34011dbb724c",
+              "name": "fk_LIBRARY_MEMBER",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "49785bc1-857a-4147-8c71-f43123bbb4da",
+                "sourceTableId": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+                "columns": [
+                  {
+                    "id": "fk_9ee92181-b99a-4127-9acb-20444f71297c",
+                    "name": "member_id",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 126
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "ae8a6980-5979-43cf-bd8f-04af8d143f96",
+        "type": "Table",
+        "position": {
+          "x": -310.5714211198799,
+          "y": 805.3946056398402
+        },
+        "data": {
+          "label": "PROFESSOR",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "a61e9142-40ca-4bf9-9a23-07de795b4112",
+              "name": "employee_number",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "2d4e592c-2a29-4982-b92c-49c0fcb9a254",
+              "name": "academic_rank",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "ef0cb90c-f706-4879-a3f1-4549f881f2b5",
+              "name": "department",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fk_be8ffac2-be7c-43d5-b2ef-2d31ec5ea5f5",
+              "name": "fk_LIBRARY_MEMBER",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "46a9d3ab-d016-4745-a218-342bea2d2f74",
+                "sourceTableId": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+                "columns": [
+                  {
+                    "id": "fk_9ee92181-b99a-4127-9acb-20444f71297c",
+                    "name": "member_id",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 126
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "5adf3263-33db-4917-9401-3bb7b4155db1",
+        "type": "Table",
+        "position": {
+          "x": -287.290914997277,
+          "y": 196.13610901129266
+        },
+        "data": {
+          "label": "RESERVATION",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "c2560a89-4906-49ad-a35b-791c242c5be0",
+              "name": "reservation_id",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "8c84e257-de43-4cbf-9451-dfe42fc3fc57",
+              "name": "reservation_date",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "ee925d12-2830-4aba-9b10-2188aa73a65f",
+              "name": "expiry_date",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "deabbbd2-9e70-4582-8775-b147d9c8cb23",
+              "name": "status",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "5a870a9c-dd4c-4260-bcc9-b3c54be79be7",
+              "name": "queue_position",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "409cea1c-5b1a-42dd-a120-020eb5eaba9c",
+              "name": "fk_LIBRARY_MEMBER",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "95694a0b-157a-4abc-a597-03b7b7cd5370",
+                "sourceTableId": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+                "columns": [
+                  {
+                    "id": "fk_9ee92181-b99a-4127-9acb-20444f71297c",
+                    "name": "member_id",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "fk_77396557-a162-4bc5-8579-3dd1f2d6b61b",
+              "name": "fk_BOOK",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "c2f7091e-0ba0-4057-8986-538e237e4a04",
+                "sourceTableId": "a20cdb73-1a1a-47fa-8804-25e39c668384",
+                "columns": [
+                  {
+                    "id": "fk_722e246a-817f-4971-9134-a601cd63953e",
+                    "name": "book_id",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 200
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "4ff1be32-4891-4755-a80f-bf99ae3eebca",
+        "type": "Table",
+        "position": {
+          "x": 456.34189967985833,
+          "y": 649.0207416845867
+        },
+        "data": {
+          "label": "LOAN",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "39ca73f0-2331-479c-9258-6e34bb2b1b76",
+              "name": "loan_id",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "4a2675c5-c08b-4230-a08e-957dc0c1c11a",
+              "name": "loan_date",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "0c981e37-55df-464c-a67b-a581ec863e6f",
+              "name": "due_date",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "abecec90-cb79-4a69-85ed-fef1ac88c803",
+              "name": "return_date",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "96ca90cb-ae41-4906-a2fb-9a91ac2aa370",
+              "name": "renewal_count",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "d8b47bcb-3631-4d4f-8216-6bae6b72abf5",
+              "name": "fk_LIBRARY_MEMBER",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "8187bc6f-dafe-4156-ae15-e60d76168bc0",
+                "sourceTableId": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+                "columns": [
+                  {
+                    "id": "fk_9ee92181-b99a-4127-9acb-20444f71297c",
+                    "name": "member_id",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "37a3a687-3c93-4e15-aedc-ed2096c08d8b",
+              "name": "fk_BOOK_COPY",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "492c4132-2be0-4600-aa60-016401d45f15",
+                "sourceTableId": "fced8ba6-31f2-4f3f-a095-f234cc75bb47",
+                "columns": [
+                  {
+                    "id": "fk_9bd3936c-3226-4fe4-9bab-fb2aa66ea3e0",
+                    "name": "copy_no",
+                    "type": "INT"
+                  },
+                  {
+                    "id": "fk_fk_722e246a-817f-4971-9134-a601cd63953e",
+                    "name": "book_id",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 216
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "64e3c9f7-2c7c-4bb5-b02a-90421a6e3e68",
+        "type": "Table",
+        "position": {
+          "x": 916.349624841377,
+          "y": 825.2729367945885
+        },
+        "data": {
+          "label": "FINE",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "399eb996-21c3-482a-8830-ef09f27c0626",
+              "name": "fine_id",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "00c96c24-0f80-4f60-a3ec-d850a1e16120",
+              "name": "amount",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "ef3e6123-d27e-4ed5-a71b-44644aee5a3f",
+              "name": "reason",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "c091e662-26d7-4fdc-a9cd-9ffe5d2c4d28",
+              "name": "issued_date",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "ca02055d-9dac-481c-a978-8b6b5e61027e",
+              "name": "paid_date",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "75a19a32-f512-4d55-bc2a-9bad4651b157",
+              "name": "payment_status",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "45fdf0e4-675c-4f06-a771-ecd790d5551e",
+              "name": "fk_LOAN",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "5dc38cdc-c3d5-4379-83d6-d9d2c27de6c0",
+                "sourceTableId": "4ff1be32-4891-4755-a80f-bf99ae3eebca",
+                "columns": [
+                  {
+                    "id": "fk_39ca73f0-2331-479c-9258-6e34bb2b1b76",
+                    "name": "loan_id",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 200
+        },
+        "selected": false,
+        "dragging": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "a20cdb73-1a1a-47fa-8804-25e39c668384->fced8ba6-31f2-4f3f-a095-f234cc75bb47_b4a11b64-c1b4-4436-98b8-70391e759b8c",
+        "type": "Relational",
+        "source": "a20cdb73-1a1a-47fa-8804-25e39c668384",
+        "targetHandle": "foreign-key-handle-b4a11b64-c1b4-4436-98b8-70391e759b8c",
+        "target": "fced8ba6-31f2-4f3f-a095-f234cc75bb47",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "b4a11b64-c1b4-4436-98b8-70391e759b8c",
+            "sourceTableId": "a20cdb73-1a1a-47fa-8804-25e39c668384",
+            "columns": [
+              {
+                "id": "fk_722e246a-817f-4971-9134-a601cd63953e",
+                "name": "book_id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "57476f07-d841-4f37-9a8e-79fc6e8644c0->5adf3263-33db-4917-9401-3bb7b4155db1_95694a0b-157a-4abc-a597-03b7b7cd5370",
+        "type": "Relational",
+        "source": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+        "targetHandle": "foreign-key-handle-95694a0b-157a-4abc-a597-03b7b7cd5370",
+        "target": "5adf3263-33db-4917-9401-3bb7b4155db1",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "95694a0b-157a-4abc-a597-03b7b7cd5370",
+            "sourceTableId": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+            "columns": [
+              {
+                "id": "fk_9ee92181-b99a-4127-9acb-20444f71297c",
+                "name": "member_id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "57476f07-d841-4f37-9a8e-79fc6e8644c0->4ff1be32-4891-4755-a80f-bf99ae3eebca_8187bc6f-dafe-4156-ae15-e60d76168bc0",
+        "type": "Relational",
+        "source": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+        "targetHandle": "foreign-key-handle-8187bc6f-dafe-4156-ae15-e60d76168bc0",
+        "target": "4ff1be32-4891-4755-a80f-bf99ae3eebca",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "8187bc6f-dafe-4156-ae15-e60d76168bc0",
+            "sourceTableId": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+            "columns": [
+              {
+                "id": "fk_9ee92181-b99a-4127-9acb-20444f71297c",
+                "name": "member_id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "fced8ba6-31f2-4f3f-a095-f234cc75bb47->4ff1be32-4891-4755-a80f-bf99ae3eebca_492c4132-2be0-4600-aa60-016401d45f15",
+        "type": "Relational",
+        "source": "fced8ba6-31f2-4f3f-a095-f234cc75bb47",
+        "targetHandle": "foreign-key-handle-492c4132-2be0-4600-aa60-016401d45f15",
+        "target": "4ff1be32-4891-4755-a80f-bf99ae3eebca",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "492c4132-2be0-4600-aa60-016401d45f15",
+            "sourceTableId": "fced8ba6-31f2-4f3f-a095-f234cc75bb47",
+            "columns": [
+              {
+                "id": "fk_9bd3936c-3226-4fe4-9bab-fb2aa66ea3e0",
+                "name": "copy_no",
+                "type": "INT"
+              },
+              {
+                "id": "fk_fk_722e246a-817f-4971-9134-a601cd63953e",
+                "name": "book_id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "4ff1be32-4891-4755-a80f-bf99ae3eebca->64e3c9f7-2c7c-4bb5-b02a-90421a6e3e68_5dc38cdc-c3d5-4379-83d6-d9d2c27de6c0",
+        "type": "Relational",
+        "source": "4ff1be32-4891-4755-a80f-bf99ae3eebca",
+        "targetHandle": "foreign-key-handle-5dc38cdc-c3d5-4379-83d6-d9d2c27de6c0",
+        "target": "64e3c9f7-2c7c-4bb5-b02a-90421a6e3e68",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "5dc38cdc-c3d5-4379-83d6-d9d2c27de6c0",
+            "sourceTableId": "4ff1be32-4891-4755-a80f-bf99ae3eebca",
+            "columns": [
+              {
+                "id": "fk_39ca73f0-2331-479c-9258-6e34bb2b1b76",
+                "name": "loan_id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "57476f07-d841-4f37-9a8e-79fc6e8644c0->ae8a6980-5979-43cf-bd8f-04af8d143f96_46a9d3ab-d016-4745-a218-342bea2d2f74",
+        "type": "Relational",
+        "source": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+        "targetHandle": "foreign-key-handle-46a9d3ab-d016-4745-a218-342bea2d2f74",
+        "target": "ae8a6980-5979-43cf-bd8f-04af8d143f96",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "46a9d3ab-d016-4745-a218-342bea2d2f74",
+            "sourceTableId": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+            "columns": [
+              {
+                "id": "fk_9ee92181-b99a-4127-9acb-20444f71297c",
+                "name": "member_id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "57476f07-d841-4f37-9a8e-79fc6e8644c0->48623905-2975-4a05-8945-92e30499797c_49785bc1-857a-4147-8c71-f43123bbb4da",
+        "type": "Relational",
+        "source": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+        "targetHandle": "foreign-key-handle-49785bc1-857a-4147-8c71-f43123bbb4da",
+        "target": "48623905-2975-4a05-8945-92e30499797c",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "49785bc1-857a-4147-8c71-f43123bbb4da",
+            "sourceTableId": "57476f07-d841-4f37-9a8e-79fc6e8644c0",
+            "columns": [
+              {
+                "id": "fk_9ee92181-b99a-4127-9acb-20444f71297c",
+                "name": "member_id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a20cdb73-1a1a-47fa-8804-25e39c668384->5adf3263-33db-4917-9401-3bb7b4155db1_c2f7091e-0ba0-4057-8986-538e237e4a04",
+        "type": "Relational",
+        "source": "a20cdb73-1a1a-47fa-8804-25e39c668384",
+        "targetHandle": "foreign-key-handle-c2f7091e-0ba0-4057-8986-538e237e4a04",
+        "target": "5adf3263-33db-4917-9401-3bb7b4155db1",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "c2f7091e-0ba0-4057-8986-538e237e4a04",
+            "sourceTableId": "a20cdb73-1a1a-47fa-8804-25e39c668384",
+            "columns": [
+              {
+                "id": "fk_722e246a-817f-4971-9134-a601cd63953e",
+                "name": "book_id",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "viewport": {
+      "x": 574.3455824785146,
+      "y": -11.923478916239048,
+      "zoom": 0.528452546494363
+    }
+  },
+  "name": "Library_diagram-Relational Schema",
+  "folder": {
+    "name": "Diagrams",
+    "folderType": 1,
+    "depth": 0,
+    "id": 494205
+  },
+  "id": 727343,
+  "updatedAtTimestamp": 1794236983
+}
