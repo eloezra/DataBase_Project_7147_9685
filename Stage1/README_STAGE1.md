@@ -50,7 +50,7 @@ The goal of the system is to give librarians a single place for all the informat
 
 ## System Screens (AI Studio)
 
-Website link: **[_https://ai.studio/apps/06c0984a-8a93-4cb3-b881-64f1e5079bd8_](#)**
+Website link: **[https://ai.studio/apps/06c0984a-8a93-4cb3-b881-64f1e5079bd8](#)**
 
 <!-- Add the screenshots here -->
 ![Screen 1](images/screen1.png)
@@ -61,7 +61,7 @@ Website link: **[_https://ai.studio/apps/06c0984a-8a93-4cb3-b881-64f1e5079bd8_](
 
 ## ERD Diagram
 
-![ERD](images/erd.png)
+![ERD](images/ERD.png)
 
 Source file: [Library_diagram_ERD.erdplus](Diagram/Library_diagram_ERD.erdplus)
 
@@ -81,7 +81,7 @@ Source file: [Library_diagram_ERD.erdplus](Diagram/Library_diagram_ERD.erdplus)
 
 ## DSD Diagram
 
-![DSD](images/dsd.png)
+![DSD](images/DSD.png)
 
 Source file: [Library_diagram-Relational Schema.erdplus](Diagram/Library_diagram-Relational%20Schema.erdplus)
 
