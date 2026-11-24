@@ -397,3 +397,146 @@ FROM (
 ) AS member_utilization
 GROUP BY member_type, utilization_level
 ORDER BY member_type, members_count DESC, utilization_level;
+
+
+-- ============================================================
+-- DELETE 1 - Remove one expired completed reservation
+-- Deletes at most one old reservation for a Computer Science book.
+-- Review the selected row before running this statement; DELETE is
+-- permanent unless it is executed inside a transaction and rolled back.
+-- ============================================================
+DELETE FROM reservation AS r
+WHERE r.reservation_id = (
+    SELECT r2.reservation_id
+    FROM reservation AS r2
+    JOIN book AS b
+        ON b.book_id = r2.book_id
+    WHERE r2.status = 'Completed'
+      AND r2.expiry_date < DATE '2025-03-01'
+      AND b.category = 'Computer Science'
+    ORDER BY r2.reservation_date, r2.reservation_id
+    LIMIT 1
+)
+RETURNING reservation_id, member_id, book_id, status, expiry_date;
+
+
+-- ============================================================
+-- DELETE 2 - Remove one reviewed fine from a returned loan
+-- The candidate is selected through its loan and book. Confirm that
+-- the fine was entered incorrectly before executing the deletion.
+-- ============================================================
+DELETE FROM fine AS f
+WHERE f.fine_id = (
+    SELECT f2.fine_id
+    FROM fine AS f2
+    JOIN loan AS l
+        ON l.loan_id = f2.loan_id
+    JOIN book AS b
+        ON b.book_id = l.book_id
+    WHERE f2.reason = 'Damaged'
+      AND l.return_date IS NOT NULL
+      AND l.return_date < l.due_date
+      AND b.category = 'Mathematics'
+    ORDER BY f2.issued_date, f2.fine_id
+    LIMIT 1
+)
+RETURNING fine_id, loan_id, amount, reason, payment_status;
+
+
+-- ============================================================
+-- DELETE 3 - Remove one old returned loan with no associated fine
+-- The subquery excludes loans referenced by FINE, so the delete does
+-- not violate the foreign-key relationship.
+-- This removes historical data; use only after confirming the row.
+-- ============================================================
+DELETE FROM loan AS l
+WHERE l.loan_id = (
+    SELECT l2.loan_id
+    FROM loan AS l2
+    JOIN library_member AS lm
+        ON lm.member_id = l2.member_id
+    JOIN book AS b
+        ON b.book_id = l2.book_id
+    WHERE l2.return_date IS NOT NULL
+      AND l2.loan_date < DATE '2025-01-31'
+      AND NOT EXISTS (
+          SELECT 1
+          FROM fine AS f
+          WHERE f.loan_id = l2.loan_id
+      )
+    ORDER BY l2.return_date, lm.member_id, b.book_id, l2.loan_id
+    LIMIT 1
+)
+RETURNING loan_id, member_id, book_id, loan_date, return_date;
+
+
+-- ============================================================
+-- UPDATE 1 - Record payment of one unpaid fine
+-- Sets both payment_status and paid_date so the existing FINE check
+-- constraint remains satisfied.
+-- ============================================================
+UPDATE fine AS f
+SET payment_status = 'Paid',
+    paid_date = CURRENT_DATE
+WHERE f.fine_id = (
+    SELECT f2.fine_id
+    FROM fine AS f2
+    JOIN loan AS l
+        ON l.loan_id = f2.loan_id
+    JOIN library_member AS lm
+        ON lm.member_id = l.member_id
+    WHERE f2.payment_status = 'Unpaid'
+      AND l.return_date IS NOT NULL
+    ORDER BY f2.issued_date, lm.member_id, f2.fine_id
+    LIMIT 1
+)
+RETURNING fine_id, loan_id, amount, payment_status, paid_date;
+
+
+-- ============================================================
+-- UPDATE 2 - Renew one active student's library membership
+-- Selects a student with borrowing history and extends the expiry by
+-- one year. Only one member is updated.
+-- ============================================================
+UPDATE library_member AS lm
+SET membership_expiry = (lm.membership_expiry + INTERVAL '1 year')::DATE
+WHERE lm.member_id = (
+    SELECT s.member_id
+    FROM student AS s
+    JOIN library_member AS member_record
+        ON member_record.member_id = s.member_id
+    JOIN loan AS l
+        ON l.member_id = s.member_id
+    WHERE member_record.membership_status = 'Active'
+    GROUP BY s.member_id, member_record.membership_expiry
+    ORDER BY COUNT(l.loan_id) DESC, member_record.membership_expiry, s.member_id
+    LIMIT 1
+)
+RETURNING member_id, university_id, membership_status, membership_expiry;
+
+
+-- ============================================================
+-- UPDATE 3 - Send one available copy for maintenance
+-- Selects an available copy in a Computer Science title and changes
+-- its status, keeping the copy out of circulation during inspection.
+-- ============================================================
+UPDATE book_copy AS bc
+SET status = 'Maintenance'
+WHERE (bc.copy_no, bc.book_id) = (
+    SELECT bc2.copy_no, bc2.book_id
+    FROM book_copy AS bc2
+    JOIN book AS b
+        ON b.book_id = bc2.book_id
+    WHERE bc2.status = 'Available'
+      AND b.category = 'Computer Science'
+      AND NOT EXISTS (
+          SELECT 1
+          FROM loan AS l
+          WHERE l.copy_no = bc2.copy_no
+            AND l.book_id = bc2.book_id
+            AND l.return_date IS NULL
+      )
+    ORDER BY bc2.acquisition_date, b.book_id, bc2.copy_no
+    LIMIT 1
+)
+RETURNING book_id, copy_no, shelf_location, condition, status;
