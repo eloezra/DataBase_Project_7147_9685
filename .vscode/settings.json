@@ -10,5 +10,6 @@
             "database": "DataBase_Project",
             "username": "Elone"
         }
-    ]
+    ],
+    "python.terminal.useEnvFile": true
 }
