@@ -1,0 +1,39 @@
+--
+-- PostgreSQL database cluster dump
+--
+
+-- Started on 2026-12-03 14:07:43 UTC
+
+\restrict z33tLAHDyU6FnhHyoLso5AsGPSPnbn6SYHTjJGM1aLVspV1cPF1RcmrzFCgnVxa
+
+SET default_transaction_read_only = off;
+
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+
+--
+-- Roles
+--
+
+CREATE ROLE "Elone";
+ALTER ROLE "Elone" WITH SUPERUSER INHERIT CREATEROLE CREATEDB LOGIN REPLICATION BYPASSRLS PASSWORD 'SCRAM-SHA-256$4096:aBxoYW6mKeCPo8INmk968Q==$9Mdov6ztxAxe6ckRVhxYmqAYwxsXaujdIfKrPkaB0BU=:kKM8/aBUajQAUZvBcGp5sEOhtYzKUT+MKROL2g1WeW0=';
+
+--
+-- User Configurations
+--
+
+
+
+
+
+
+
+
+\unrestrict z33tLAHDyU6FnhHyoLso5AsGPSPnbn6SYHTjJGM1aLVspV1cPF1RcmrzFCgnVxa
+
+-- Completed on 2026-12-03 14:07:43 UTC
+
+--
+-- PostgreSQL database cluster dump complete
+--
+
